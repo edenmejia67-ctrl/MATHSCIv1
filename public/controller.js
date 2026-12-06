@@ -5,10 +5,10 @@ const waiting = document.getElementById("waiting");
 const controls = document.getElementById("controls");
 let activeGame = null;
 if (!code) statusEl.textContent = "Missing session code. Scan the booth QR again.";
-else socket.emit("controller:join", {code}, result => {
+else socket.on("connect", () => socket.emit("controller:join", {code}, result => {
   statusEl.textContent = result.ok ? "CONNECTED · PLAYER 1" : result.message;
   if (!result.ok) waiting.innerHTML = `<h2>CONNECTION FAILED</h2><p>${result.message}</p>`;
-});
+}));
 function send(action, pressed=true) { socket.emit("controller:input", {action, pressed}); }
 function button(label, action, cls="") {
   const b=document.createElement("button"); b.textContent=label; if(cls)b.className=cls;
