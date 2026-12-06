@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROCADE Arcade</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="host">
+<header class="top"><div><small>MATH • SCIENCE • TRICKY</small><h1>NEURO<span>CADE</span></h1></div><div class="status" id="connection">Starting arcade…</div></header>
+<main>
+<section class="panel setup" id="setup">
+  <h2>ARCADE CONTROL PANEL</h2>
+  <p>Connect the laptop and player's phone to the same Wi-Fi network. Generate a controller QR code, then roll the physical dice.</p>
+  <div class="connectrow"><button class="primary" id="newSession">GENERATE PLAYER QR</button><div><b id="sessionCode">-----</b><small>SESSION CODE</small></div></div>
+  <div class="qrwrap"><img id="qr" alt="Controller QR code"><p id="urlText">QR code will appear here.</p></div>
+  <p id="controllerStatus" class="notice">Waiting for controller…</p>
+  <div class="dicegrid" id="diceMap">
+    <div>🎲 1 · Number Catcher</div><div>🎲 2 · Math Whack</div><div>🎲 3 · Element Shooter</div>
+    <div>🎲 4 · Dino Discovery</div><div>🎲 5 · Don't Press It!</div><div>🎲 6 · Reaction Trap</div>
+  </div>
+  <label for="gameSelect">Facilitator: select the game matching the dice</label>
+  <select id="gameSelect">
+    <option value="catcher">1 — Number Catcher</option><option value="whack">2 — Math Whack</option>
+    <option value="elements">3 — Element Shooter</option><option value="dino">4 — Dino Discovery</option>
+    <option value="dont">5 — Don't Press It!</option><option value="reaction">6 — Reaction Trap</option>
+  </select>
+  <button class="primary wide" id="startGame" disabled>START GAME</button>
+</section>
+<section class="panel gamepanel">
+  <div class="gamehead"><div><small id="category">READY TO PLAY</small><h2 id="gameTitle">Roll the dice!</h2></div><div class="hud"><span>TIME <b id="timer">60</b></span><span>SCORE <b id="score">0</b></span></div></div>
+  <div id="gameMessage" class="message">Generate a QR code, connect a phone, and roll the dice to select a game.</div>
+  <canvas id="game" width="900" height="500"></canvas>
+  <div class="gamefoot"><span id="hint">The game will appear here.</span><button id="endGame" class="secondary" disabled>END / RESET</button></div>
+</section>
+</main>
+<footer>NEUROCADE · School arcade prototype · Facilitator-operated</footer>
+<script src="/socket.io/socket.io.js"></script><script src="host.js"></script>
+</body></html>
