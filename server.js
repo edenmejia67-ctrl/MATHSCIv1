@@ -55,6 +55,15 @@ io.on("connection", socket => {
     reply({ ok: true });
   });
 
+  socket.on("host:rejoin", ({ code }, reply) => {
+    const s = sessions.get(code);
+    if (!s) return reply({ ok: false });
+    clearTimeout(s.timer);
+    s.hostId = socket.id;
+    socket.join(`host:${code}`);
+    reply({ ok: true, connected: !!s.controllerId });
+  });
+
   socket.on("host:game", ({ code, game, active }) => {
     const s = sessions.get(code);
     if (!s || s.hostId !== socket.id) return;
@@ -88,8 +97,8 @@ io.on("connection", socket => {
     }
     for (const [key, s] of sessions) {
       if (s.hostId === socket.id) {
-        io.to(`host:${key}`).emit("game:state", { game: null, active: false });
-        sessions.delete(key);
+        // shortcut: 10 min grace, in-memory only; use a shared store if you run more than one instance
+        s.timer = setTimeout(() => sessions.delete(key), 10 * 60 * 1000);
       }
     }
   });
